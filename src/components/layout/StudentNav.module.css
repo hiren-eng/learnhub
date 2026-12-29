@@ -1,0 +1,105 @@
+.nav {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.inner {
+  max-width: 1320px; margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex; align-items: stretch; gap: var(--space-8);
+}
+
+/* ── Wordmark (brand-wide, see components/brand). Folds to "h." on phones,
+   where the icon links and member controls need the room. ── */
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo .logoMark { display: none; }
+
+/* ── Links: underline marks position, sitting on the header's own hairline ── */
+.links { display: flex; align-items: stretch; gap: var(--space-5); flex: 1; }
+.link {
+  position: relative;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13.5px; font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+.link:hover { color: var(--color-text-primary); }
+.link svg { width: 15px; height: 15px; }
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--color-primary); opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.linkActive { color: var(--color-text-primary); font-weight: 600; }
+.linkActive::after { opacity: 1; }
+
+.right { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+
+/* ── Search ────────────────────────────────────────────────────────────────── */
+.search { position: relative; display: flex; align-items: center; }
+.searchIcon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; color: var(--color-text-muted); pointer-events: none;
+}
+.searchInput {
+  width: 190px; padding: 7px 12px 7px 31px;
+  font-size: var(--font-size-sm);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md); outline: none;
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast), width var(--transition-base), background var(--transition-fast);
+}
+.searchInput::placeholder { color: var(--color-text-muted); }
+.searchInput:focus {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  width: 250px;
+}
+.searchClose { display: none; }
+.searchToggle {
+  display: none; width: 32px; height: 32px; border-radius: var(--radius-md);
+  align-items: center; justify-content: center; color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.searchToggle:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.searchToggle svg { width: 16px; height: 16px; }
+
+@media (max-width: 900px) {
+  .inner { gap: var(--space-5); }
+  .search { display: none; }
+  .searchToggle { display: inline-flex; }
+  .searchOpen {
+    display: flex; position: absolute; left: 12px; right: 12px; top: 10px; z-index: 40;
+    background: var(--color-surface); padding: 2px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-overlay);
+    border: 1px solid var(--color-border);
+  }
+  .searchOpen .searchInput { width: 100%; padding-right: 36px; }
+  .searchOpen .searchInput:focus { width: 100%; }
+  .searchOpen .searchClose {
+    display: inline-flex; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; align-items: center; justify-content: center;
+    border-radius: var(--radius-sm); color: var(--color-text-muted);
+  }
+  .searchOpen .searchClose svg { width: 14px; height: 14px; }
+}
+@media (max-width: 640px) {
+  .inner { padding: 0 14px; gap: var(--space-4); }
+  .logo .logoFull { display: none; }
+  .logo .logoMark { display: block; }
+  .link span { display: none; }
+  .right { gap: 2px; }
+}
+
+/* Holds the space the avatar/menu will occupy while the session resolves, so
+   the nav does not reflow or flash a "Sign in" CTA at signed-in members. */
+.sessionPlaceholder {
+  display: inline-block;
+  width: 132px; height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunk);
+}

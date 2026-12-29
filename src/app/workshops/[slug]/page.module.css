@@ -1,0 +1,257 @@
+/* The header: what it is on the left, the register panel on the right, on the
+   deck's dotted paper with its rust edge. */
+.hero {
+  padding: var(--space-16) 24px;
+  box-shadow: inset -10px 0 0 var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1.5px);
+  background-size: 30px 30px;
+}
+.heroInner {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+.panel {
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  scroll-margin-top: var(--space-6);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.4vw, 64px);
+  font-weight: var(--display-weight);
+  line-height: 1.06;
+  text-wrap: balance;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+
+/* ─── When ───────────────────────────────────────────────────────────────── */
+.when {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.whenDate { color: var(--color-text-primary); font-weight: 500; }
+.price { font-weight: 500; color: var(--color-text-primary); }
+
+/* ─── Countdown ──────────────────────────────────────────────────────────── */
+.countdown {
+  margin-top: var(--space-6);
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-5) 0;
+  border-block: 1px solid var(--color-border-light);
+}
+.countUnit { display: flex; flex-direction: column; gap: 2px; }
+.countValue {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+.countLabel {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+/* Same height as the rendered clock, so nothing shifts when it appears. */
+.countdownPlaceholder {
+  margin-top: var(--space-6);
+  height: 84px;
+  border-block: 1px solid var(--color-border-light);
+}
+.countdownLive {
+  margin-top: var(--space-6);
+  padding: var(--space-5) 0;
+  border-block: 1px solid var(--color-border-light);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+/* ─── Promise ────────────────────────────────────────────────────────────── */
+.promise {
+  margin-top: var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xl);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  max-width: 46ch;
+}
+
+/* ─── Hosts ──────────────────────────────────────────────────────────────── */
+.hosts {
+  margin-top: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.host { display: flex; align-items: center; gap: var(--space-3); }
+.hostText { display: flex; flex-direction: column; }
+.hostName {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.hostRole {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ─── Seats ──────────────────────────────────────────────────────────────── */
+.seats { margin-top: var(--space-6); }
+.seatsLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+.seatsCount {
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+.seatsTrack {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-light);
+  overflow: hidden;
+}
+.seatsFill {
+  height: 100%;
+  background: var(--color-text-secondary);
+  transition: width var(--transition-base);
+}
+
+/* ─── Form ───────────────────────────────────────────────────────────────── */
+.form {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.formTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.hint {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.error {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+.submit.submit { width: 100%; justify-content: center; }
+.spin { animation: spin 0.8s linear infinite; width: 16px; height: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Confirmation / closed ──────────────────────────────────────────────── */
+.confirmed {
+  margin-top: var(--space-6);
+}
+.confirmedIcon { width: 24px; height: 24px; color: var(--color-success); }
+.confirmedTitle {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.confirmedBody {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+}
+.confirmedBody strong { color: var(--color-text-primary); }
+
+.closed {
+  margin-top: var(--space-6);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+}
+
+.pending { margin-top: var(--space-3); font-size: var(--font-size-md); color: var(--color-text-secondary); }
+
+/* ─── Closing call to action ─────────────────────────────────────────────── */
+.cta {
+  display: inline-block;
+  margin-top: var(--space-6);
+  padding: 13px 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+.cta:hover { background: var(--color-primary-dark); }
+.closing {
+  padding: var(--space-16) 24px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+.closingTitle {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.6vw, 48px);
+  font-weight: var(--display-weight);
+  line-height: var(--display-line);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+
+@media (max-width: 860px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
+}
+@media (max-width: 640px) {
+  .hero { padding: var(--space-8) 16px var(--space-12); box-shadow: inset -6px 0 0 var(--color-primary); }
+  .panel { padding: var(--space-5); }
+  .promise { font-size: var(--font-size-lg); }
+  .countdown { gap: var(--space-5); }
+  .closing { padding: var(--space-12) 16px; }
+}

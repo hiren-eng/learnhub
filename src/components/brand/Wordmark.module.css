@@ -1,0 +1,6 @@
+/* Fixed brand colours, not theme tokens — the mark must match the exported
+   files in public/brand whatever the UI palette does. */
+.wordmark { display: block; flex-shrink: 0; }
+.ink { fill: #161412; }
+.dot { fill: #D2531F; }
+:global([data-theme="dark"]) .ink { fill: #E8E4DD; }

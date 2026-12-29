@@ -1,0 +1,138 @@
+.sidebar {
+  position: sticky;
+  top: 54px;
+  max-height: calc(100vh - 54px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ─── Head ─── */
+.head {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  background: var(--color-sidebar-bg);
+}
+.courseTitle {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+  transition: color var(--transition-fast);
+}
+.courseTitle:hover {
+  text-decoration: underline;
+}
+.progress {
+  margin-bottom: var(--space-2);
+}
+.progressLabel {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* ─── Chapters ─── */
+.chapters {
+  flex: 1;
+  padding: var(--space-3) 0 var(--space-6);
+}
+.chapter {
+  margin-bottom: var(--space-2);
+}
+.chapterTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.chapterIndex {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  letter-spacing: 0;
+}
+.lessonList {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Lesson rows ─── */
+.lessonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  min-height: 40px;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  border-left: 2px solid transparent;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.lessonRow:hover {
+  background: var(--color-surface-sunk);
+  color: var(--color-text-primary);
+}
+/* Current lesson: sunk ground plus one ember rule — active state, not a fill. */
+.lessonCurrent,
+.lessonCurrent:hover {
+  background: var(--color-surface-sunk);
+  color: var(--color-text-primary);
+  border-left-color: var(--color-primary);
+  font-weight: 600;
+}
+.doneIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-success);
+}
+.todoIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+}
+.typeIcon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+.lessonTitle {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lessonDuration {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+}

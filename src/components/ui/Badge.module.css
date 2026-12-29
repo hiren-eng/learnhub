@@ -1,0 +1,17 @@
+/* Badges label status, not identity. Muted by default so they recede; the
+   accent variant is deliberately rare. */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.045em; text-transform: uppercase;
+  border-radius: var(--radius-sm); white-space: nowrap; line-height: 1.5;
+  border: 1px solid transparent;
+}
+.default { background: var(--color-surface-sunk); color: var(--color-text-secondary); border-color: var(--color-border-light); }
+.primary { background: var(--color-primary-light); color: var(--color-primary); border-color: var(--color-primary-tint); }
+.success { background: var(--color-success-bg); color: var(--color-success); }
+.warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.danger  { background: var(--color-danger-bg);  color: var(--color-danger); }
+.info    { background: var(--color-info-bg);    color: var(--color-info); }
+.outline { background: transparent; color: var(--color-text-secondary); border-color: var(--color-border); }

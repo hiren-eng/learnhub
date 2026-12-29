@@ -1,0 +1,273 @@
+.player {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  align-items: stretch;
+  min-height: calc(100vh - 54px);
+}
+
+/* ─── Sidebar shell ─── */
+.sidebar {
+  border-right: 1px solid var(--color-border);
+  background: var(--color-sidebar-bg);
+  min-width: 0;
+}
+
+/* ─── Content ─── */
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.contentInner {
+  flex: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-10);
+}
+.lessonHeader {
+  margin-bottom: var(--space-6);
+}
+.lessonTitle {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.16;
+  color: var(--color-text-primary);
+  max-width: 24ch;
+}
+.lessonMeta {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── Video ─── */
+.videoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f1115;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+}
+.videoIframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.videoEl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ─── Article ─── */
+.article {
+  max-width: var(--prose-measure);
+}
+.article p {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-5);
+}
+.article p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Audio ─── */
+.audioBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.audioIconWrap {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.audioIconWrap svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-primary);
+}
+.audioEl {
+  flex: 1;
+  width: 100%;
+}
+
+/* ─── File / resource lesson ─── */
+.resourceBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.resourceBoxIcon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.resourceBoxIcon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+.resourceBoxBody {
+  flex: 1;
+  min-width: 0;
+}
+.resourceBoxTitle {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.resourceBoxHint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.btnIcon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ─── Placeholder ─── */
+.mediaPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  background: var(--color-surface-sunk);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+.placeholderIcon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Description ─── */
+.description {
+  margin-top: var(--space-6);
+  max-width: var(--prose-measure);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  white-space: pre-line;
+}
+
+/* ─── Resources list ─── */
+.resources {
+  margin-top: var(--space-8);
+}
+.resourcesTitle {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+.resourceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.resourceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.resourceIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+}
+.resourceName {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resourceLink {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.resourceLink:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+/* ─── Lesson discussion ─── */
+.discussion {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .player {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  .contentInner {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+}

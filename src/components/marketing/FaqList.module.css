@@ -1,0 +1,45 @@
+/* A list of like things: one surface, hairlines between rows — not N cards. */
+.list { border-top: 1px solid var(--color-border-light); }
+.row { border-bottom: 1px solid var(--color-border-light); }
+
+.details { }
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.summary::-webkit-details-marker { display: none; }
+.summary:hover .question { color: var(--color-text-primary); }
+
+.question {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+/* A hairline chevron drawn from borders — no icon font, no emoji. */
+.marker {
+  flex: none;
+  width: 9px; height: 9px;
+  border-right: 1.5px solid var(--color-text-muted);
+  border-bottom: 1.5px solid var(--color-text-muted);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--transition-fast);
+}
+.details[open] .marker { transform: rotate(225deg) translate(-2px, -2px); }
+
+.answer {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  max-width: var(--prose-measure);
+  color: var(--color-text-secondary);
+  padding-bottom: var(--space-6);
+}

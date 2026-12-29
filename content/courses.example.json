@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "Copy this file to content/courses.json and replace the entries with the real",
+    "SEO/AEO/GEO course content Hiren supplies (names, descriptions, lesson lists).",
+    "`npm run seed` reads content/courses.json and creates nothing when it's absent —",
+    "an empty catalog is honest; a catalog of invented courses is not.",
+    "",
+    "Fields:",
+    "  slug             URL segment: /courses/<slug>. Never change it after launch.",
+    "  topicSlugs       Shared taxonomy (see prisma/seed.mjs TOPICS). The FIRST entry",
+    "                   is the primary track and gets the tag -> course deep link,",
+    "                   so a #geo chip anywhere on the platform lands on that course.",
+    "  instructorEmails Must match content/founders.json. Drives the visible byline.",
+    "  price            Rupees. 0 (or isFree) makes it a free top-of-funnel course.",
+    "  isPublished      false keeps it out of the catalog while it's being built.",
+    "  chapters[].lessons[].type  VIDEO | AUDIO | ARTICLE | QUIZ | PDF | IMAGE | ASSIGNMENT",
+    "  chapters[].lessons[].isFree  Defaults to true for the very first lesson only.",
+    "",
+    "Keep the free/paid split Hiren confirmed: free courses are the top-of-funnel",
+    "entry, paid is the monetised tier."
+  ],
+  "courses": [
+    {
+      "slug": "REPLACE-with-real-slug",
+      "title": "REPLACE — course name from Hiren",
+      "description": "REPLACE — one or two sentences on what someone can do after finishing.",
+      "topicSlugs": ["seo"],
+      "instructorEmails": ["hiren@beeonline.co.in"],
+      "level": "BEGINNER",
+      "price": 0,
+      "isFree": true,
+      "isPublished": false,
+      "chapters": [
+        {
+          "title": "REPLACE — chapter name",
+          "lessons": [
+            { "title": "REPLACE — lesson name", "type": "VIDEO", "duration": 12, "videoUrl": null }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+/* A card is a *quiet* container: hairline rule, no shadow, barely rounded.
+   Elevation is reserved for things that genuinely float (menus, dialogs). */
+.card {
+  background: var(--color-card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+}
+.header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border-light);
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+}
+/* Card titles are eyebrow labels, not headlines — they name a region. */
+.title {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.content { padding: var(--space-5); }
+.footer {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3);
+}

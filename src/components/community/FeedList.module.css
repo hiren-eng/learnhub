@@ -1,0 +1,23 @@
+/* The feed is ONE surface with hairline rules between rows — not N cards.
+   (DESIGN.md §3) */
+.list {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.list > article + article { border-top: 1px solid var(--color-border-light); }
+
+.more {
+  display: flex; justify-content: center;
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+}
+.error {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border-light);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+.spin { width: 14px; height: 14px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

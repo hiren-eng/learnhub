@@ -1,0 +1,111 @@
+/* ═══ Rail sections ═════════════════════════════════════════════════════════
+   Not cards. Each section is an eyebrow heading over a hairline, then content
+   sitting directly on the page ground (DESIGN.md §3). Sections are separated
+   by whitespace from ContentWithRail, never by borders.                      */
+
+.section { display: flex; flex-direction: column; min-width: 0; }
+
+.sectionHead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size); font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.sectionMeta { font-size: 10px; letter-spacing: 0.05em; color: var(--color-text-muted); text-transform: none; }
+
+.sectionLink {
+  margin-top: var(--space-3);
+  font-size: 12.5px; font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+.sectionLink:hover { color: var(--color-primary); }
+
+.empty { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.6; }
+
+/* ═══ About ════════════════════════════════════════════════════════════════ */
+.aboutName {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md); font-weight: 600; letter-spacing: -0.012em;
+  color: var(--color-text-primary);
+}
+.aboutTagline {
+  margin-top: 3px;
+  font-size: var(--font-size-sm); color: var(--color-text-secondary);
+}
+
+/* A definition list, not stat tiles — labels left, figures right (§2). */
+.stats { margin-top: var(--space-4); display: flex; flex-direction: column; }
+.statRow {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.statRow:last-child { border-bottom: none; }
+.statLabel { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.statValue {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-primary);
+}
+.onlineDot { width: 5px; height: 5px; border-radius: var(--radius-full); background: var(--color-success); }
+
+.aboutDesc {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm); color: var(--color-text-secondary); line-height: 1.6;
+}
+
+/* ═══ Leaderboard ══════════════════════════════════════════════════════════ */
+.lbList { display: flex; flex-direction: column; }
+.lbRow {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px; margin: 0 -8px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+.lbRow:hover { background: var(--color-surface-sunk); }
+.rank {
+  width: 16px; flex-shrink: 0; text-align: right;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs); font-weight: 500;
+  color: var(--color-text-muted);
+}
+.rankTop { color: var(--color-text-primary); font-weight: 600; }
+.lbName {
+  flex: 1; min-width: 0;
+  font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lbPoints {
+  flex-shrink: 0;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ═══ Trending ═════════════════════════════════════════════════════════════ */
+.tagList { display: flex; flex-direction: column; }
+.tagRow {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  padding: 6px 8px; margin: 0 -8px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+.tagRow:hover { background: var(--color-surface-sunk); }
+.tagName {
+  min-width: 0;
+  font-family: var(--font-mono); font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tagRow:hover .tagName { color: var(--color-primary); }
+.tagCount {
+  flex-shrink: 0;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs); color: var(--color-text-muted);
+}

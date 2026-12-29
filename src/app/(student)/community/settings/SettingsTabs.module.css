@@ -1,0 +1,38 @@
+/* Underlined tabs read as sections of a document, not a filter widget. */
+.tabs {
+  display: flex; gap: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 0 12px;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+.tab:hover { color: var(--color-text-primary); }
+.tab svg { width: 14px; height: 14px; }
+.tab::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--color-primary); opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.active { color: var(--color-text-primary); }
+.active::after { opacity: 1; }
+
+/* Counts are data, not alerts — mono, quiet, never a coloured pill. */
+.count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+/* Something waiting on you gets weight, not colour (DESIGN.md §1). */
+.countAlert { color: var(--color-text-primary); font-weight: 600; }

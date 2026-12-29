@@ -1,0 +1,30 @@
+/* A note in the margin, not a billboard. It must never outrank the masthead. */
+.note {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-left: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+.message {
+  flex: 1; min-width: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: var(--prose-measure);
+}
+.dismiss {
+  flex-shrink: 0; padding: 2px 4px; margin-top: 1px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs); font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+.dismiss:hover { color: var(--color-text-primary); }
+
+@media (max-width: 640px) {
+  .note { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
+}

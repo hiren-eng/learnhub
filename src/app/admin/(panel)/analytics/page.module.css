@@ -1,0 +1,349 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+/* ═══ Figure row ═════════════════════════════════════════════════════════════
+   Four figures on one surface, divided by hairlines — not four floating tiles
+   with pastel icon chips. The delta is text, never a filled pill (§1). */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-5) var(--space-6);
+  min-width: 0;
+}
+
+.figure + .figure { border-left: 1px solid var(--color-border-light); }
+
+.figureLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.figureLabel svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.figureValue {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.figureDelta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.figureDelta svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+.deltaUp { color: var(--color-success); }
+.deltaDown { color: var(--color-danger); }
+
+.figureVs { color: var(--color-text-muted); }
+
+/* ═══ Sections ═══════════════════════════════════════════════════════════════ */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+/* Head that carries tabs: the tabs' own underline must land on this rule, so
+   the title takes the trigger's bottom padding and the list drops its rule. */
+.chartHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+.chartHead .sectionTitle { padding-bottom: 11px; }
+
+.headTabs {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.sectionMeta {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ═══ Layout rows ════════════════════════════════════════════════════════════ */
+
+.rowLists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.chartBody { padding: var(--space-2) 0 0; }
+
+/* ═══ Ruled surfaces ═════════════════════════════════════════════════════════ */
+
+.surface {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.surface > * + * { border-top: 1px solid var(--color-border-light); }
+
+/* ═══ Top courses ════════════════════════════════════════════════════════════ */
+
+.tcRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  transition: background var(--transition-fast);
+}
+
+.tcRow:hover { background: var(--color-surface-sunk); }
+
+.tcRank {
+  width: 18px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.tcInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tcTitle {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcMeta {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.tcRevenue {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tcCompletion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.tcCompletionBar { flex: 1; }
+
+.tcCompletionText {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  width: 32px;
+  text-align: right;
+}
+
+/* ═══ Completion by course ══════════════════════════════════════════════════════════════
+   A rank numeral leads the row rather than a flag emoji (DESIGN.md §4). */
+
+.cmpRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  transition: background var(--transition-fast);
+}
+
+.cmpRow:hover { background: var(--color-surface-sunk); }
+
+.cmpRank {
+  width: 18px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.cmpInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cmpTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cmpName {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmpMeta {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cmpBarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cmpBar { flex: 1; }
+
+.cmpShare {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  width: 40px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ═══ Responsive ═════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1280px) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure:nth-child(3) { border-left: none; }
+  .figure:nth-child(n + 3) { border-top: 1px solid var(--color-border-light); }
+}
+
+@media (max-width: 1100px) {
+  .rowLists { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .figures { grid-template-columns: 1fr; }
+  .figure + .figure { border-left: none; border-top: 1px solid var(--color-border-light); }
+}
+
+@media (max-width: 640px) {
+  .content { padding: var(--space-5) var(--space-4) var(--space-10); gap: var(--space-8); }
+  .chartHead { flex-direction: column; align-items: stretch; gap: 0; }
+  .chartHead .sectionTitle { padding-bottom: var(--space-2); }
+  .tcCompletion { width: 92px; }
+}
+
+/* ═══ Empty states ═══════════════════════════════════════════════════════════
+   Left-aligned inside the surface they replace (DESIGN.md §6); they say what to
+   do next rather than "nothing here yet" (§8). */
+.empty {
+  padding: var(--space-6) var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+}
+
+.footnote {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}

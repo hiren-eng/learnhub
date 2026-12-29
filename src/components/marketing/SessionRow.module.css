@@ -1,0 +1,125 @@
+/* A row in the schedule. Separation is the hairline the list draws between
+   rows (see .list in the pages that use this) — never a card per session. */
+.row {
+  display: grid;
+  grid-template-columns: 132px 1fr 168px;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  align-items: start;
+}
+
+/* ─── When ───────────────────────────────────────────────────────────────── */
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.date {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.time { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.duration { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* ─── Body ───────────────────────────────────────────────────────────────── */
+.body { min-width: 0; }
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.title a { transition: color var(--transition-fast); }
+.title a:hover { color: var(--color-primary); }
+
+.hosts {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+.hostFaces { display: inline-flex; }
+.hostFace + .hostFace { margin-left: -6px; }
+.hostFace { border: 1.5px solid var(--color-bg); }
+
+.summary {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+}
+
+.chips { margin-top: var(--space-4); }
+
+/* ─── Action ─────────────────────────────────────────────────────────────── */
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.price {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* The one ember on the row — it is the primary action (DESIGN.md §1). */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+.cta:hover { background: var(--color-primary-dark); }
+.cta svg { width: 15px; height: 15px; }
+
+.gated {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.gated:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.gated svg { width: 14px; height: 14px; }
+
+.seats,
+.full,
+.quiet {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.full { color: var(--color-text-secondary); }
+
+@media (max-width: 860px) {
+  .row { grid-template-columns: 1fr; gap: var(--space-4); }
+  .when { flex-direction: row; gap: var(--space-3); align-items: baseline; }
+  .action { flex-direction: row; align-items: center; gap: var(--space-4); }
+}

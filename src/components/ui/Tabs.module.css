@@ -1,0 +1,27 @@
+/* Underlined tabs read as navigation through a document; pill tabs read as a
+   filter widget. This is a document. */
+.root { display: flex; flex-direction: column; }
+.list {
+  display: flex; gap: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+.trigger {
+  position: relative;
+  padding: 9px 0 11px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent; border: none; cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.trigger:hover { color: var(--color-text-primary); }
+.trigger::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--color-primary); opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.triggerActive { color: var(--color-text-primary); }
+.triggerActive::after { opacity: 1; }
+.panel { display: none; }
+.panelActive { display: block; }

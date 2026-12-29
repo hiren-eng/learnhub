@@ -1,0 +1,46 @@
+.wrap {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+.table { width: 100%; border-collapse: collapse; min-width: 400px; }
+.table th {
+  text-align: left; padding: 10px var(--space-5);
+  font-family: var(--font-mono); font-size: var(--eyebrow-size); font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted); border-bottom: 1px solid var(--color-border-light);
+}
+.thRank { width: 76px; }
+.thPoints { text-align: right !important; }
+
+.row { transition: background var(--transition-fast); }
+.row:hover { background: var(--color-surface-sunk); }
+.row + .row td { border-top: 1px solid var(--color-border-light); }
+
+/* The viewer's own row: a quiet ember rule, not a filled highlight. */
+.me { background: var(--color-surface-sunk); }
+.me td:first-child { box-shadow: inset 2px 0 0 var(--color-primary); }
+
+.tdRank, .tdMember, .tdPoints { padding: 11px var(--space-5); vertical-align: middle; }
+.tdRank {
+  font-family: var(--font-mono); font-size: var(--font-size-sm); color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tdPoints {
+  text-align: right;
+  font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.member { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.name {
+  font-family: var(--font-sans); font-size: var(--font-size-sm); font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.member:hover .name { text-decoration: underline; text-underline-offset: 2px; }
+.you {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted);
+}

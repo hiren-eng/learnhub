@@ -1,0 +1,46 @@
+.wrap { position: relative; width: 100%; }
+
+/* Typing looks like publishing: the composer uses the reading face. */
+.textarea {
+  width: 100%; display: block;
+  padding: 0; border: none; outline: none; resize: none;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+.textarea::placeholder { color: var(--color-text-muted); }
+.textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Mention suggestions ── floats above the page. ─────────────────────── */
+.menu {
+  position: absolute; z-index: 40; left: 0; top: calc(100% + 6px);
+  min-width: 260px; max-width: 340px; max-height: 260px; overflow-y: auto;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+}
+.menuHint {
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.menuItem {
+  width: 100%; display: flex; align-items: center; gap: 9px;
+  padding: 6px 8px; border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: var(--font-size-sm);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+.menuItemActive { background: var(--color-surface-sunk); }
+.menuName { font-weight: 500; color: var(--color-text-primary); flex-shrink: 0; }
+.menuMeta {
+  flex: 1; min-width: 0;
+  font-size: var(--font-size-xs); color: var(--color-text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Shared by src/lib/site-content.ts (marketing pages) and prisma/seed.mjs (staff accounts), so the byline on a course and the account it links to can never drift apart. Emails are the join key — change one here and re-run `npm run seed`.",
+  "founders": [
+    {
+      "email": "hiren@beeonline.co.in",
+      "name": "Hiren Joshi",
+      "role": "Founder · SEO & AI visibility"
+    },
+    {
+      "email": "abhishek@beeonline.co.in",
+      "name": "Abhishek",
+      "role": "Co-founder · Paid & analytics"
+    }
+  ]
+}

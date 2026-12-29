@@ -1,0 +1,95 @@
+.group { display: flex; align-items: center; gap: 2px; }
+.wrap { position: relative; }
+
+.iconBtn {
+  position: relative; width: 32px; height: 32px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.iconBtn:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.iconBtn svg { width: 16px; height: 16px; }
+.iconActive { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+
+/* Unread is a signal, not a scoreboard: a dot on the icon, the number in the
+   panel (DESIGN.md §1). */
+.badge {
+  position: absolute; top: 5px; right: 6px;
+  width: 5px; height: 5px; border-radius: var(--radius-full);
+  background: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+/* ── Dropdown panel — genuinely floats, so it gets the overlay shadow (§3) ── */
+.panel {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: 356px; max-width: calc(100vw - 24px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  z-index: 50; overflow: hidden;
+  animation: pop 140ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.panelHead {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 16px; border-bottom: 1px solid var(--color-border-light);
+}
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size); font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.panelAction {
+  font-size: var(--font-size-xs); font-weight: 500;
+  color: var(--color-text-secondary);
+  padding: 4px 6px; border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.panelAction:hover { color: var(--color-primary); background: var(--color-surface-sunk); }
+.panelEmpty {
+  padding: var(--space-8) var(--space-5);
+  font-size: var(--font-size-sm); color: var(--color-text-muted);
+}
+.panelList { max-height: 420px; overflow-y: auto; }
+
+/* Rows in one surface, divided by hairlines (§3). */
+.item {
+  position: relative;
+  width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background var(--transition-fast);
+}
+.panelList li:last-child .item { border-bottom: none; }
+.item:hover { background: var(--color-surface-sunk); }
+.itemUnread::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--color-primary);
+}
+.typeIcon {
+  width: 26px; height: 26px; border-radius: var(--radius-full); flex-shrink: 0;
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.typeIcon svg { width: 12px; height: 12px; }
+.itemBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.itemTitle { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary); line-height: 1.4; }
+.itemText {
+  font-size: var(--font-size-xs); color: var(--color-text-secondary); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.itemTime { color: var(--color-text-muted); margin-top: 2px; }
+.dot { width: 5px; height: 5px; border-radius: var(--radius-full); background: var(--color-primary); margin-top: 7px; flex-shrink: 0; }
+.panelFooter {
+  display: block; padding: 10px 16px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: 12.5px; font-weight: 500; color: var(--color-text-secondary);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.panelFooter:hover { color: var(--color-primary); background: var(--color-surface-sunk); }

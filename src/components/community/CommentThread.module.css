@@ -1,0 +1,105 @@
+.thread { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.list { display: flex; flex-direction: column; gap: var(--space-5); }
+
+/* ── A comment ─────────────────────────────────────────────────────────── */
+.comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
+.avatarLink { align-self: start; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+
+/* Flat, not a chat bubble — comments are prose in a column. */
+.bubble { display: flex; flex-direction: column; }
+
+.meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.author {
+  font-family: var(--font-sans);
+  font-size: 12.5px; font-weight: 500;
+  color: var(--color-text-primary);
+}
+.author:hover { text-decoration: underline; text-underline-offset: 2px; }
+.time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Comment prose: one step down from post prose. */
+.text {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  max-width: 62ch;
+  color: var(--color-text-primary);
+}
+
+/* Replies hang off a hairline in the margin, not a filled block. */
+.replies {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  margin: var(--space-4) 0 0 18px;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border-light);
+}
+
+/* ── Actions ───────────────────────────────────────────────────────────── */
+.actions { display: flex; align-items: center; gap: 2px; margin-left: -6px; }
+.action {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 6px; border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs); font-weight: 450;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.action:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.action svg { width: 13px; height: 13px; }
+.actionLiked { color: var(--color-text-primary); font-weight: 500; }
+.actionLiked svg { color: var(--color-danger); }
+.actionDanger:hover { color: var(--color-danger); background: var(--color-danger-bg); }
+
+.confirm {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2);
+  padding: 8px 10px;
+  background: var(--color-danger-bg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans); font-size: var(--font-size-xs);
+  color: var(--color-danger);
+}
+
+/* ── Reply + edit boxes ────────────────────────────────────────────────── */
+.replyBox {
+  display: flex; gap: 8px;
+  margin: var(--space-3) 0 0 18px;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border-light);
+}
+.replyIcon { width: 14px; height: 14px; margin-top: 8px; color: var(--color-text-muted); flex-shrink: 0; }
+.replyMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.replyActions { display: flex; justify-content: flex-end; gap: 6px; }
+.editBox { display: flex; flex-direction: column; gap: var(--space-2); margin-top: 4px; }
+.editArea { min-height: 76px; }
+
+/* ── Composer ──────────────────────────────────────────────────────────── */
+.composer {
+  display: flex; align-items: flex-end; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+.composer > *:first-child { flex: 1; min-width: 0; }
+
+.muted {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.mutedIcon { width: 15px; height: 15px; }
+.error { font-size: var(--font-size-sm); color: var(--color-danger); }
+.spin { width: 14px; height: 14px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .replies, .replyBox { margin-left: 0; padding-left: var(--space-3); }
+}

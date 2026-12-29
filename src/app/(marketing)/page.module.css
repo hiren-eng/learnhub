@@ -1,0 +1,269 @@
+/* ─── Shell ──────────────────────────────────────────────────────────────── */
+.page { }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── 1. Hero ────────────────────────────────────────────────────────────── */
+.hero { padding-block: var(--space-16) var(--space-12); }
+
+.heroTitle {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.4vw, 52px);
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  max-width: 19ch;
+}
+
+.heroSubline {
+  margin-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: 62ch;
+}
+
+.heroActions { margin-top: var(--space-8); }
+
+/* The single rust button on the page, repeated once at the foot. */
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+.primaryCta:hover { background: var(--color-primary-dark); }
+.primaryCta svg { width: 16px; height: 16px; }
+
+.founders {
+  margin-top: var(--space-10);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.founder { }
+.founder, .founderLink { display: flex; align-items: center; gap: var(--space-3); }
+.founderLink { transition: opacity var(--transition-fast); }
+.founderLink:hover { opacity: 0.75; }
+.founderText { display: flex; flex-direction: column; }
+.founderName {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.founderRole {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ─── 2. Authority strip ─────────────────────────────────────────────────── */
+.authority {
+  border-block: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+}
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.statValue {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── Sections ───────────────────────────────────────────────────────────── */
+.section { padding-block: var(--space-12); }
+
+.sectionHead {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-8);
+}
+
+.sectionHeadRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-8);
+}
+.sectionHeadRow .sectionHead {
+  padding-bottom: 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+.sectionLink {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+.sectionLink:hover { color: var(--color-text-primary); }
+
+/* A text link that reads as an action without spending the accent on it. */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2px;
+  transition: border-color var(--transition-fast);
+}
+.textLink:hover { border-color: var(--color-text-primary); }
+.textLink svg { width: 14px; height: 14px; }
+
+/* ─── 3. Who this is for ─────────────────────────────────────────────────── */
+.audience {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-10);
+}
+.audienceBlock { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.audienceTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.audienceBody {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: 46ch;
+}
+
+/* ─── 4. Course preview ──────────────────────────────────────────────────── */
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-8);
+}
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--color-text-primary);
+}
+.courseTitle {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--font-size-xl);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+.courseTitle a { transition: color var(--transition-fast); }
+.courseTitle a:hover { color: var(--color-primary); }
+.courseDesc {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.courseChips { margin-top: var(--space-1); }
+.courseMeta {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.metaDot { color: var(--color-border); }
+.coursePrice {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* ─── 5. Sessions ────────────────────────────────────────────────────────── */
+/* One surface, hairlines between rows (DESIGN.md §3). */
+.sessionList > * + * { border-top: 1px solid var(--color-border-light); }
+
+/* ─── 7. Pricing teaser ──────────────────────────────────────────────────── */
+.pricingTeaser { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.teaserLead {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: var(--prose-measure);
+}
+
+/* ─── 9. Footer CTA ──────────────────────────────────────────────────────── */
+.finalCta {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-16);
+}
+.finalTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.finalBody {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+}
+
+@media (max-width: 720px) {
+  .wrap { padding-inline: 16px; }
+  .hero { padding-block: var(--space-10) var(--space-8); }
+  .heroTitle { max-width: none; }
+  .stats { gap: var(--space-8); }
+  .section { padding-block: var(--space-10); }
+  .audience { gap: var(--space-8); }
+  .finalCta { padding-block: var(--space-12); }
+}

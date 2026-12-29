@@ -1,0 +1,178 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(28, 25, 23, 0.4);
+  backdrop-filter: blur(3px);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 6vh var(--space-4) var(--space-4); overflow-y: auto;
+  animation: fade 120ms ease-out;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.dialog {
+  width: 100%; max-width: 600px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+  animation: rise 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl); font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-text-primary);
+}
+.close {
+  width: 28px; height: 28px; border-radius: var(--radius-sm); flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.close:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.close svg { width: 15px; height: 15px; }
+
+.body {
+  padding: var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-5);
+  max-height: 70vh; overflow-y: auto;
+}
+.foot {
+  display: flex; justify-content: flex-end; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+  background: var(--color-surface-sunk);
+}
+
+/* Live preview of the space as it will read in the sidebar. */
+.preview {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+/* Here the emoji IS the subject being edited, so it appears at display size. */
+.previewEmoji {
+  width: 40px; height: 40px; border-radius: var(--radius-md); flex-shrink: 0;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; line-height: 1;
+}
+.previewText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.previewName {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md); font-weight: 600;
+  color: var(--color-text-primary);
+}
+.previewSlug {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+/* Section eyebrow inside the dialog body. */
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.emojiRow { display: flex; gap: var(--space-3); align-items: flex-start; }
+.emojiInput {
+  width: 60px; text-align: center; font-size: 18px; padding: 6px;
+  font-family: var(--font-sans);
+}
+.emojiGrid { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.emojiBtn {
+  height: 28px; border-radius: var(--radius-sm);
+  font-size: 15px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--transition-fast);
+}
+.emojiBtn:hover { background: var(--color-surface-sunk); }
+.emojiActive { background: var(--color-surface-sunk); box-shadow: inset 0 0 0 1.5px var(--color-text-primary); }
+
+.swatches { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.swatch {
+  width: 26px; height: 26px; border-radius: var(--radius-full);
+  border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(28, 25, 23, 0.08);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+.swatch:hover { transform: scale(1.08); }
+.swatchActive { border-color: var(--color-text-primary); }
+
+.privacyGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.privacyCard {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  text-align: left;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.privacyCard:hover { border-color: var(--color-text-muted); background: var(--color-surface-sunk); }
+/* Selection is a state — ember earns its place here as an active control. */
+.privacyActive, .privacyActive:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.privacyIcon { color: var(--color-text-muted); }
+.privacyActive .privacyIcon { color: var(--color-primary); }
+.privacyIcon svg { width: 16px; height: 16px; }
+.privacyLabel {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 600;
+  color: var(--color-text-primary);
+}
+.privacyHint {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs); line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.toggleRow {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-light); border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.toggleRow:hover { background: var(--color-surface-sunk); }
+.checkbox { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--color-primary); cursor: pointer; }
+.toggleText { display: flex; flex-direction: column; gap: 2px; }
+.toggleLabel {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 600;
+  color: var(--color-text-primary);
+}
+.toggleHint {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs); color: var(--color-text-muted);
+}
+
+.error {
+  font-size: var(--font-size-sm); color: var(--color-danger);
+  background: var(--color-danger-bg);
+  padding: 9px 12px; border-radius: var(--radius-md);
+}
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .emojiGrid { grid-template-columns: repeat(8, 1fr); }
+  .privacyGrid { grid-template-columns: 1fr; }
+}

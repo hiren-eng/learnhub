@@ -1,0 +1,931 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          UserRole  @default(STUDENT)
+  bio           String?
+  phone         String?
+  xp            Int       @default(0)
+  username      String?
+  headline      String?
+  location      String?
+  website       String?
+  coverColor    String?
+  interests     String[]
+  lastSeenAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  enrollments   Enrollment[]
+  progress      LessonProgress[]
+  posts         Post[]
+  comments      Comment[]
+  certificates  Certificate[]
+  memberships   Membership[]
+  campaignStats CampaignStat[]
+  notifications Notification[]
+  leaderboard   LeaderboardEntry[]
+
+  spaceMemberships   SpaceMember[]
+  reactions          Reaction[]
+  commentLikes       CommentLike[]
+  bookmarks          Bookmark[]
+  pollVotes          PollVote[]
+  conversations      ConversationParticipant[]
+  messages           Message[]
+  pointEvents        PointEvent[]
+  payments           Payment[]
+  actedNotifications Notification[]            @relation("NotificationActor")
+
+  @@map("users")
+}
+
+enum UserRole {
+  ADMIN
+  INSTRUCTOR
+  STUDENT
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String  @db.ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionToken String   @unique
+  userId       String   @db.ObjectId
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ─── MEMBERSHIP ───────────────────────────────────────────────────────────────
+
+model MembershipPlan {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  price       Float
+  interval    PlanInterval @default(MONTHLY)
+  // Term length in months. Drives the monthly-equivalent figure on /pricing,
+  // which is the comparison that actually sells the longer term.
+  months      Int?
+  features    String[]
+  // The one thing this plan has that the other doesn't. Rendered as the single
+  // highlighted row on the pricing table — everything else reads identically
+  // across columns so it's clear the access is the same.
+  bonus       String?
+  sortOrder   Int          @default(0)
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  memberships Membership[]
+  courseIds   String[]     @db.ObjectId
+
+  @@map("membership_plans")
+}
+
+enum PlanInterval {
+  MONTHLY
+  QUARTERLY
+  SEMIANNUAL
+  YEARLY
+  LIFETIME
+}
+
+model Membership {
+  id              String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String           @db.ObjectId
+  planId          String           @db.ObjectId
+  status          MembershipStatus @default(ACTIVE)
+  startDate       DateTime         @default(now())
+  endDate         DateTime?
+  /// The Razorpay order that bought this term. Fulfilment keys on it, so a
+  /// replayed webhook finds the membership it already created instead of
+  /// granting a second one.
+  razorpayOrderId String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan MembershipPlan @relation(fields: [planId], references: [id])
+
+  @@map("memberships")
+}
+
+enum MembershipStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PAUSED
+}
+
+// ─── COURSES ──────────────────────────────────────────────────────────────────
+
+model Course {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  slug          String      @unique
+  description   String?
+  thumbnail     String?
+  previewUrl    String?
+  price         Float       @default(0)
+  isFree        Boolean     @default(false)
+  isPublished   Boolean     @default(false)
+  level         CourseLevel @default(BEGINNER)
+  category      String?
+  tags          String[]
+  // Shared taxonomy (see model Topic): the tracks/tags this course belongs to.
+  // The first entry is the course's primary track — that's what the catalog
+  // filter groups on, so adding a vertical never means touching code.
+  topicSlugs    String[]
+  // Staff users who front the course. Plain id list (like Post.mentionIds) —
+  // the byline is a trust signal, not a relation we ever query backwards.
+  instructorIds String[]    @db.ObjectId
+  planIds       String[]    @db.ObjectId
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  chapters     Chapter[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+  payments     Payment[]
+  topics       Topic[]
+
+  @@map("courses")
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+model Chapter {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  courseId    String   @db.ObjectId
+  title       String
+  description String?
+  position    Int
+  isPublished Boolean  @default(false)
+  isFree      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@map("chapters")
+}
+
+model Lesson {
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  chapterId   String     @db.ObjectId
+  title       String
+  description String?
+  type        LessonType @default(VIDEO)
+  videoUrl    String?
+  audioUrl    String?
+  fileUrl     String?
+  articleBody String?
+  duration    Int?
+  position    Int
+  isPublished Boolean    @default(false)
+  isFree      Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  chapter     Chapter          @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  progress    LessonProgress[]
+  resources   Resource[]
+  quiz        Quiz?
+  discussions Post[]
+
+  @@map("lessons")
+}
+
+enum LessonType {
+  VIDEO
+  AUDIO
+  PDF
+  IMAGE
+  ARTICLE
+  QUIZ
+  ASSIGNMENT
+}
+
+model Resource {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  lessonId String @db.ObjectId
+  name     String
+  url      String
+  type     String
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("resources")
+}
+
+model Quiz {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  lessonId  String     @unique @db.ObjectId
+  questions Question[]
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("quizzes")
+}
+
+model Question {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  quizId        String   @db.ObjectId
+  text          String
+  options       String[]
+  correctAnswer Int
+  explanation   String?
+  position      Int
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@map("questions")
+}
+
+model Enrollment {
+  id          String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String           @db.ObjectId
+  courseId    String           @db.ObjectId
+  status      EnrollmentStatus @default(ACTIVE)
+  completedAt DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  REFUNDED
+}
+
+model LessonProgress {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String    @db.ObjectId
+  lessonId    String    @db.ObjectId
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("lesson_progress")
+}
+
+// ─── COMMUNITY ────────────────────────────────────────────────────────────────
+
+enum Privacy {
+  PUBLIC
+  PRIVATE
+  SECRET
+}
+
+model Community {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  slug           String   @unique
+  tagline        String?
+  description    String?
+  image          String?
+  primaryColor   String?
+  welcomeMessage String?
+  sidebarLinks   Json?
+  privacy        Privacy  @default(PUBLIC)
+  isPublic       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
+
+  spaces Space[]
+  posts  Post[]
+
+  @@map("communities")
+}
+
+model Space {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  communityId String   @db.ObjectId
+  name        String
+  slug        String   @unique
+  description String?
+  emoji       String?
+  color       String?
+  privacy     Privacy  @default(PUBLIC)
+  isLocked    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  community Community     @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  posts     Post[]
+  members   SpaceMember[]
+
+  @@map("spaces")
+}
+
+enum SpaceRole {
+  MEMBER
+  MODERATOR
+}
+
+enum SpaceMemberStatus {
+  PENDING
+  APPROVED
+  BLOCKED
+}
+
+model SpaceMember {
+  id        String            @id @default(auto()) @map("_id") @db.ObjectId
+  spaceId   String            @db.ObjectId
+  userId    String            @db.ObjectId
+  role      SpaceRole         @default(MEMBER)
+  status    SpaceMemberStatus @default(APPROVED)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @default(now()) @updatedAt
+
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([spaceId, userId])
+  @@map("space_members")
+}
+
+model Post {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  authorId       String   @db.ObjectId
+  communityId    String?  @db.ObjectId
+  spaceId        String?  @db.ObjectId
+  lessonId       String?  @db.ObjectId
+  type           PostType @default(TEXT)
+  title          String?
+  content        String
+  mediaUrls      String[]
+  hashtags       String[]
+  mentionIds     String[] @db.ObjectId
+  isPinned       Boolean  @default(false)
+  reactionsCount Int      @default(0)
+  commentsCount  Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  author    User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  community Community? @relation(fields: [communityId], references: [id], onDelete: SetNull)
+  space     Space?     @relation(fields: [spaceId], references: [id], onDelete: SetNull)
+  lesson    Lesson?    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  reactions Reaction[]
+  bookmarks Bookmark[]
+  poll      Poll?
+
+  @@index([spaceId, createdAt])
+  @@index([lessonId, createdAt])
+  @@index([authorId, createdAt])
+  @@map("posts")
+}
+
+enum PostType {
+  TEXT
+  IMAGE
+  VIDEO
+  POLL
+  ANNOUNCEMENT
+}
+
+model Comment {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  postId     String   @db.ObjectId
+  authorId   String   @db.ObjectId
+  parentId   String?  @db.ObjectId
+  content    String
+  mentionIds String[] @db.ObjectId
+  likesCount Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  post    Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author  User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replies Comment[]     @relation("CommentReplies")
+  likes   CommentLike[]
+
+  @@index([postId, createdAt])
+  @@map("comments")
+}
+
+enum ReactionType {
+  LIKE
+  LOVE
+  CELEBRATE
+  INSIGHTFUL
+  LAUGH
+}
+
+model Reaction {
+  id        String       @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String       @db.ObjectId
+  postId    String       @db.ObjectId
+  type      ReactionType @default(LIKE)
+  createdAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@map("reactions")
+}
+
+model CommentLike {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  commentId String   @db.ObjectId
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, commentId])
+  @@map("comment_likes")
+}
+
+model Bookmark {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  postId    String   @db.ObjectId
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@map("bookmarks")
+}
+
+model Poll {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  postId        String    @unique @db.ObjectId
+  question      String
+  allowMultiple Boolean   @default(false)
+  closesAt      DateTime?
+  createdAt     DateTime  @default(now())
+
+  post    Post         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  options PollOption[]
+  votes   PollVote[]
+
+  @@map("polls")
+}
+
+model PollOption {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  pollId     String @db.ObjectId
+  text       String
+  position   Int    @default(0)
+  votesCount Int    @default(0)
+
+  poll  Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes PollVote[]
+
+  @@map("poll_options")
+}
+
+model PollVote {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  pollId    String   @db.ObjectId
+  optionId  String   @db.ObjectId
+  userId    String   @db.ObjectId
+  createdAt DateTime @default(now())
+
+  poll   Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  option PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, userId])
+  @@map("poll_votes")
+}
+
+model Conversation {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  isGroup            Boolean   @default(false)
+  title              String?
+  lastMessageAt      DateTime?
+  lastMessagePreview String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  conversationId String    @db.ObjectId
+  userId         String    @db.ObjectId
+  lastReadAt     DateTime?
+  createdAt      DateTime  @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@map("conversation_participants")
+}
+
+model Message {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  conversationId String   @db.ObjectId
+  senderId       String   @db.ObjectId
+  content        String
+  mediaUrl       String?
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model PointEvent {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  points    Int
+  reason    String
+  refId     String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("point_events")
+}
+
+model LeaderboardEntry {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  points    Int      @default(0)
+  rank      Int?
+  period    String   @default("all_time")
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, period])
+  @@index([period, points])
+  @@map("leaderboard_entries")
+}
+
+// ─── CAMPAIGNS ────────────────────────────────────────────────────────────────
+
+model Campaign {
+  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  type        CampaignType
+  subject     String?
+  body        String
+  status      CampaignStatus @default(DRAFT)
+  scheduledAt DateTime?
+  sentAt      DateTime?
+  recipients  Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  stats CampaignStat[]
+
+  @@map("campaigns")
+}
+
+enum CampaignType {
+  EMAIL
+  WHATSAPP
+  PUSH
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  SENT
+  FAILED
+}
+
+model CampaignStat {
+  id         String     @id @default(auto()) @map("_id") @db.ObjectId
+  campaignId String     @db.ObjectId
+  userId     String     @db.ObjectId
+  action     StatAction
+  createdAt  DateTime   @default(now())
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("campaign_stats")
+}
+
+enum StatAction {
+  SENT
+  DELIVERED
+  OPENED
+  CLICKED
+}
+
+// ─── CERTIFICATES ─────────────────────────────────────────────────────────────
+
+model CertificateTemplate {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  htmlBody     String
+  logoUrl      String?
+  signatureUrl String?
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  certificates Certificate[]
+
+  @@map("certificate_templates")
+}
+
+model Certificate {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  courseId   String   @db.ObjectId
+  templateId String   @db.ObjectId
+  fileUrl    String?
+  issuedAt   DateTime @default(now())
+
+  user     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  template CertificateTemplate @relation(fields: [templateId], references: [id])
+
+  @@unique([userId, courseId])
+  @@map("certificates")
+}
+
+// ─── LANDING PAGES ────────────────────────────────────────────────────────────
+
+model LandingPage {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  slug        String   @unique
+  content     Json
+  isPublished Boolean  @default(false)
+  seoTitle    String?
+  seoDesc     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("landing_pages")
+}
+
+// ─── PAYMENTS ─────────────────────────────────────────────────────────────────
+
+model Payment {
+  id                String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String        @db.ObjectId
+  courseId          String?       @db.ObjectId
+  planId            String?       @db.ObjectId
+  amount            Float
+  currency          String        @default("INR")
+  status            PaymentStatus @default(PENDING)
+  provider          String        @default("razorpay")
+  /// The gateway order, created before the buyer sees the payment sheet. Unique
+  /// because it is the idempotency key every fulfilment path keys on.
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+// ─── SCHOOL SETTINGS ──────────────────────────────────────────────────────────
+// Singleton row keyed on `key = "default"`, so settings can be upserted without
+// juggling ids.
+
+model SchoolSettings {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  key           String   @unique @default("default")
+  name          String   @default("LearnHub Academy")
+  description   String?
+  logoUrl       String?
+  supportEmail  String?
+  timezone      String   @default("UTC")
+  language      String   @default("en")
+  subdomain     String?
+  customDomain  String?
+  fromName      String?
+  fromEmail     String?
+  notifications Json?
+  integrations  Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("school_settings")
+}
+
+// ─── NOTIFICATIONS ────────────────────────────────────────────────────────────
+
+model Notification {
+  id        String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String           @db.ObjectId
+  actorId   String?          @db.ObjectId
+  type      NotificationType @default(SYSTEM)
+  title     String
+  body      String
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actor User? @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+enum NotificationType {
+  SYSTEM
+  WELCOME
+  COMMENT
+  REPLY
+  REACTION
+  MENTION
+  MESSAGE
+  SPACE_REQUEST
+  SPACE_APPROVED
+}
+
+// ─── SHARED TAXONOMY ──────────────────────────────────────────────────────────
+// One tag vocabulary for the whole platform — courses, community posts and
+// webinars all point at the same slugs, so "#geo" means the same thing (and
+// deep-links to the same course) wherever it appears. Adding a vertical is a
+// row here, not a code change.
+
+model Topic {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  label       String
+  description String?
+  color       String?
+  /// Tracks head the course-catalog filter. Non-track topics are still valid
+  /// tags (e.g. "case-study") — they just don't claim a filter slot.
+  isTrack     Boolean  @default(true)
+  /// The course this tag deep-links to. A post tagged #geo links here.
+  courseId    String?  @db.ObjectId
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@index([isActive, sortOrder])
+  @@map("topics")
+}
+
+// ─── WEBINARS / WORKSHOPS ─────────────────────────────────────────────────────
+
+model Webinar {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  title              String
+  slug               String   @unique
+  /// One line for the /webinars list row.
+  summary            String?
+  /// One paragraph — the promise/outcome on the standalone landing page.
+  promise            String?
+  startsAt           DateTime
+  durationMins       Int      @default(60)
+  /// Staff users hosting the session. Plain id list, like Course.instructorIds.
+  hostIds            String[] @db.ObjectId
+  isFree             Boolean  @default(true)
+  price              Float    @default(0)
+  /// null = uncapped. A capped session shows a seats-filled indicator.
+  capacity           Int?
+  registrationsCount Int      @default(0)
+  /// Replay for a past session — members only, never public.
+  replayUrl          String?
+  isPublished        Boolean  @default(false)
+  topicSlugs         String[]
+  /// Per-workshop social preview image for ad/share links.
+  ogImage            String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  registrations WebinarRegistration[]
+
+  @@index([isPublished, startsAt])
+  @@map("webinars")
+}
+
+/// The lead-capture record. Registration is required even for free sessions,
+/// so this table is the funnel — not a passive RSVP list.
+///
+/// A paid seat carries its own Razorpay order rather than a `Payment` row:
+/// Payment requires a userId, and this funnel is deliberately account-free —
+/// cold ad traffic buys a seat without registering for the platform first.
+model WebinarRegistration {
+  id        String                    @id @default(auto()) @map("_id") @db.ObjectId
+  webinarId String                    @db.ObjectId
+  userId    String?                   @db.ObjectId
+  name      String
+  email     String
+  phone     String?
+  /// Ad/campaign attribution (?src= on the landing page URL).
+  source    String?
+  /// Free sessions are CONFIRMED on submit. A paid seat is PENDING — the lead
+  /// is kept either way — and only becomes CONFIRMED when Razorpay confirms the
+  /// money arrived. Capacity counts confirmed seats only.
+  status    WebinarRegistrationStatus @default(CONFIRMED)
+  createdAt DateTime                  @default(now())
+
+  // ── Paid sessions only ────────────────────────────────────────────────────
+  /// Rupees actually charged, snapshotted so a later price change can't rewrite
+  /// what someone paid.
+  amount            Float?
+  currency          String?
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  paidAt            DateTime?
+
+  webinar Webinar @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+
+  @@unique([webinarId, email])
+  @@index([webinarId, createdAt])
+  @@index([razorpayOrderId])
+  @@map("webinar_registrations")
+}
+
+enum WebinarRegistrationStatus {
+  PENDING
+  CONFIRMED
+}

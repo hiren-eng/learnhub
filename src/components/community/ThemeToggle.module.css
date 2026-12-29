@@ -1,0 +1,10 @@
+.btn {
+  width: 32px; height: 32px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.btn:hover:not(:disabled) { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.btn:disabled { cursor: default; }
+.btn svg { width: 16px; height: 16px; }
+.placeholder { width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--color-surface-sunk); }

@@ -1,0 +1,174 @@
+/* Public landing page. Reading-room typography: serif headings and prose at a
+   real measure, ember spent only on the call-to-action button (DESIGN.md §1). */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.inner {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* ═══ Hero ═══════════════════════════════════════════════════════════════════ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heroHeading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 48px);
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  max-width: 20ch;
+}
+
+.heroSub {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: var(--prose-measure);
+}
+
+.heroActions { margin-top: var(--space-2); }
+
+/* ═══ Text ═══════════════════════════════════════════════════════════════════ */
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--prose-measure);
+}
+
+.textBlock p {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-primary);
+}
+
+/* ═══ Features ═══════════════════════════════════════════════════════════════
+   Numbered because a feature list reads as a set, and the index gives the eye
+   a rhythm without adding colour. */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-8) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-8);
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.featureIndex {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+
+.featureBody {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ═══ Closing CTA ════════════════════════════════════════════════════════════ */
+
+.ctaBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.ctaHeading {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  max-width: 24ch;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cta:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+/* ═══ Footer ═════════════════════════════════════════════════════════════════ */
+
+.footer {
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--space-6);
+  display: flex;
+  justify-content: center;
+}
+
+.footerLink {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.footerLink:hover { color: var(--color-text-primary); }
+
+@media (max-width: 640px) {
+  .inner { padding: var(--space-10) var(--space-4) var(--space-10); gap: var(--space-10); }
+  .features { gap: var(--space-6); }
+}

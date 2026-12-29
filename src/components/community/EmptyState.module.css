@@ -1,0 +1,23 @@
+/* An empty state is an invitation, not a monument: it sits where the missing
+   content would sit, left-aligned with it (DESIGN.md §6). */
+.empty {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: var(--space-10) 0;
+}
+.compact { padding: var(--space-6) 0; }
+.center { align-items: center; text-align: center; padding: var(--space-16) var(--space-6); }
+
+.icon { display: inline-flex; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.icon svg { width: 18px; height: 18px; }
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg); font-weight: 600; letter-spacing: -0.012em;
+  color: var(--color-text-primary);
+}
+.hint {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm); color: var(--color-text-muted);
+  max-width: 46ch; line-height: 1.6;
+}
+.action { margin-top: var(--space-5); }

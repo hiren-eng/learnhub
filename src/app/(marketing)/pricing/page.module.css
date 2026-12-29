@@ -1,0 +1,167 @@
+.page { max-width: 960px; margin: 0 auto; padding: var(--space-16) 24px var(--space-12); }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header { padding-bottom: var(--space-10); border-bottom: 1px solid var(--color-border); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: var(--display-weight);
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+.lead {
+  margin-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  max-width: var(--prose-measure);
+}
+
+/* ─── Plans ──────────────────────────────────────────────────────────────── */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-10);
+  padding-block: var(--space-10);
+}
+
+/* Two columns separated by a rule, not two floating cards. */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 2px solid var(--color-text-primary);
+}
+
+.planName {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+}
+
+.priceBlock { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.price {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+/* The figure that actually drives the decision — mono, so the two columns
+   compare digit for digit. */
+.monthly {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+.joinBlock { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.joinBtn.joinBtn { width: 100%; justify-content: center; }
+.joinNote {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.joinError {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+/* ─── Features ───────────────────────────────────────────────────────────── */
+/* Identical in both columns by construction: one list, rendered twice. */
+.features { display: flex; flex-direction: column; gap: var(--space-3); }
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.feature svg { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--color-success); }
+
+/* ─── The one differentiator ─────────────────────────────────────────────── */
+.bonus {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.bonusLabel {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.bonusText {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+/* Keeps the columns level so the bonus reads as the only difference. */
+.bonusEmpty {
+  margin-top: auto;
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+.bonusNone {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* ─── Guarantee / notes ──────────────────────────────────────────────────── */
+.guarantee,
+.tripwire {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border-light);
+  max-width: var(--prose-measure);
+}
+
+/* ─── FAQ ────────────────────────────────────────────────────────────────── */
+.faq { padding-top: var(--space-10); }
+.sectionHead {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 720px) {
+  .page { padding: var(--space-10) 16px var(--space-8); }
+  .plans { gap: var(--space-8); }
+}

@@ -1,0 +1,120 @@
+.sidebar { display: flex; flex-direction: column; }
+
+/* ── Brand: the community name set as a title, not a logo tile ───────────────── */
+.brand {
+  padding: 0 10px var(--space-5);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.brandName {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md); font-weight: 600; letter-spacing: -0.012em;
+  line-height: 1.3; color: var(--color-text-primary);
+}
+.brandMeta {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size); font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Items ────────────────────────────────────────────────────────────────
+   Active state is ink + weight + a 2px ember rule at the leading edge. No
+   filled pill: the accent marks position, it doesn't paint a background.   */
+.list { display: flex; flex-direction: column; gap: 1px; }
+.item {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.item:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.item > svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--color-text-muted); }
+.itemLabel { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.active, .active:hover {
+  background: var(--color-surface-sunk);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.active > svg { color: var(--color-text-primary); }
+.active::before {
+  content: ""; position: absolute; left: 0; top: 5px; bottom: 5px;
+  width: 2px; border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+/* Counts are data: mono, tabular, muted — not an accent blob (§1, §2). */
+.count {
+  flex-shrink: 0;
+  min-width: 17px; padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-border-light);
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: 10px; font-weight: 500; line-height: 1.3;
+  color: var(--color-text-muted); text-align: center;
+}
+.active .count { background: var(--color-surface); }
+.unreadDot {
+  flex-shrink: 0; width: 5px; height: 5px;
+  border-radius: var(--radius-full); background: var(--color-primary);
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+.sectionHead {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: var(--space-6); padding: 0 10px var(--space-2);
+}
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size); font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.sectionAction {
+  width: 20px; height: 20px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.sectionAction:hover { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.sectionAction svg { width: 13px; height: 13px; }
+
+/* ── Spaces ───────────────────────────────────────────────────────────────── */
+.space { padding-left: 10px; }
+.dot {
+  flex-shrink: 0;
+  width: 6px; height: 6px; margin: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+.lock { width: 12px !important; height: 12px !important; color: var(--color-text-muted); flex-shrink: 0; }
+.muted { padding: 6px 10px; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+.footer {
+  margin-top: var(--space-8); padding: var(--space-4) 10px 0;
+  border-top: 1px solid var(--color-border-light);
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: var(--eyebrow-tracking); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Collapse to a horizontal scroller ────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar {
+    flex-direction: row; align-items: center; gap: 4px;
+    overflow-x: auto; padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-light);
+    scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .brand, .footer, .sectionHead { display: none; }
+  .list { flex-direction: row; gap: 4px; }
+  .item { white-space: nowrap; padding: 6px 11px; }
+  .active::before { top: auto; bottom: 0; left: 10px; right: 10px; width: auto; height: 2px; }
+}

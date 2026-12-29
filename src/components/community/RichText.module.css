@@ -1,0 +1,44 @@
+/* Prose. The one place the reading face does its job — see DESIGN.md §2. */
+.text {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  max-width: var(--prose-measure);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: var(--space-3);
+}
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Links inside prose carry weight, not colour. Ember is the *hover* reward:
+   a post that opens with a mention and closes with a hashtag was rendering
+   almost entirely orange, which drowned the sentence it was part of. */
+.mention, .tag, .link {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--color-border);
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+.mention:hover, .tag:hover, .link:hover {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}
+/* Hashtags read as filing marks — mono keeps them clearly non-prose. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+.tag:hover { text-decoration: none; color: var(--color-primary); }
+.link { overflow-wrap: anywhere; }

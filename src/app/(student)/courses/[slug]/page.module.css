@@ -1,0 +1,370 @@
+/* ─── Shell ──────────────────────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) 24px;
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+.breadcrumbLink {
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+.breadcrumbLink:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+.breadcrumbCurrent {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 420px;
+}
+
+/* ─── Two-column layout ──────────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-10);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* ─── Left column ────────────────────────────────────────────────────────── */
+.main {
+  min-width: 0;
+}
+.badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--display-weight);
+  line-height: 1.12;
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+  max-width: 20ch;
+}
+.description {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: var(--prose-line);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  max-width: var(--prose-measure);
+}
+/* ─── Instructor byline ─────────────────────────────────────────────────────
+   Sits between the title and the blurb: on a personal-brand platform the
+   teacher is part of the offer, not an About-page footnote. */
+.byline {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+.byline strong { color: var(--color-text-primary); font-weight: 600; }
+.bylineFaces { display: inline-flex; }
+.bylineFace + .bylineFace { margin-left: -7px; }
+.bylineFace { border: 1.5px solid var(--color-bg); }
+
+.topics { margin-bottom: var(--space-5); }
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.metaItem svg {
+  width: 13px;
+  height: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Course content ─────────────────────────────────────────────────────── */
+.contentSection {
+  margin-top: var(--space-8);
+}
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-5);
+}
+.noContent {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+.chapterList {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--color-border-light);
+}
+.chapterSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  background: var(--color-surface-sunk);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  list-style: none;
+  transition: background var(--transition-fast);
+  user-select: none;
+}
+.chapterSummary::-webkit-details-marker {
+  display: none;
+}
+.chapterSummary:hover {
+  background: var(--color-border-light);
+}
+.chapterChevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-base);
+  transform: rotate(-90deg);
+}
+.chapter[open] .chapterChevron {
+  transform: rotate(0deg);
+}
+.chapterTitle {
+  flex: 1;
+  min-width: 0;
+}
+.chapterCount {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.lessonList {
+  display: flex;
+  flex-direction: column;
+}
+.lessonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border-light);
+}
+.lessonIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--color-text-muted);
+}
+.lessonTitle {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lessonDuration {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Right column: enroll card ──────────────────────────────────────────── */
+.sidebar {
+  min-width: 0;
+}
+.enrollCard {
+  position: sticky;
+  top: 88px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .enrollCard {
+    position: static;
+  }
+}
+/* Typographic plate — the course name on a quiet tonal ground. */
+.preview {
+  position: relative;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-5);
+  background-color: var(--color-surface-sunk);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--plate-tint) / 0.07);
+  pointer-events: none;
+}
+.previewEyebrow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+.previewTitle {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.013em;
+  color: var(--color-text-primary);
+}
+.previewImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tone0 { --plate-tint: 24 55% 42%; }
+.tone1 { --plate-tint: 212 40% 42%; }
+.tone2 { --plate-tint: 152 30% 34%; }
+.tone3 { --plate-tint: 284 24% 44%; }
+
+.enrollBody {
+  padding: var(--space-5);
+}
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.priceFree {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+.priceAmount {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+.priceNote {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* EnrollButton */
+.enrollStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.enrollBtn {
+  width: 100%;
+}
+.enrollNotice {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunk);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  line-height: 1.5;
+  text-align: center;
+}
+.enrollError {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Perks */
+.perks {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.perk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.perk svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: var(--color-success);
+}

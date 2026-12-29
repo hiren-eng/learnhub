@@ -1,0 +1,82 @@
+.poll {
+  margin-top: var(--space-4);
+  max-width: var(--prose-measure);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: var(--space-3); }
+.headIcon { width: 15px; height: 15px; margin-top: 3px; color: var(--color-text-muted); flex-shrink: 0; }
+.question {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.options { display: flex; flex-direction: column; gap: 5px; }
+
+.option {
+  position: relative; width: 100%; overflow: hidden;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  text-align: left;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.option:hover:not(:disabled) { border-color: var(--color-text-muted); }
+.option:disabled { cursor: default; }
+
+/* In results mode the row is a container for the fill; the border recedes. */
+.optionResult { border-color: var(--color-border-light); }
+
+/* The fill is a quiet tonal layer behind the label, not a coloured bar. */
+.bar {
+  position: absolute; left: 0; top: 0; bottom: 0; z-index: 0;
+  background: var(--color-surface-sunk);
+  transition: width var(--transition-base);
+}
+/* Your own pick is the only one that takes a tint. */
+.optionMine .bar { background: var(--color-primary-light); }
+.optionMine { border-color: var(--color-primary-tint); }
+.optionMine .optionLabel { font-weight: 500; }
+
+.optionLabel {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  flex: 1; min-width: 0;
+}
+.radio {
+  width: 15px; height: 15px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+/* Nothing to mark yet — collapse the slot so the label isn't left indented. */
+.radio:empty { display: none; }
+.radio svg { width: 13px; height: 13px; }
+
+.pct {
+  position: relative; z-index: 1;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  min-width: 34px; text-align: right;
+}
+
+.foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.dot { color: var(--color-border); }
+.error { margin-top: var(--space-2); font-size: var(--font-size-xs); color: var(--color-danger); }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

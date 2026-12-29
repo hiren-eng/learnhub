@@ -1,0 +1,70 @@
+.wrap { position: relative; display: inline-flex; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 450;
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.btn:hover:not(:disabled) { background: var(--color-surface-sunk); color: var(--color-text-primary); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+/* Your own reaction reads through weight, never colour (DESIGN.md §1). */
+.btnActive { color: var(--color-text-primary); font-weight: 500; }
+
+.icon { width: 15px; height: 15px; }
+.label { line-height: 1; }
+
+/* Overlapping emoji stack — emoji are contained here, never loose in a text run. */
+.stack { display: inline-flex; align-items: center; }
+.stackEmoji {
+  font-size: 13px; line-height: 1;
+  width: 17px; height: 17px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-full);
+}
+.stackEmoji + .stackEmoji { margin-left: -6px; }
+.btn:hover .stackEmoji { background: var(--color-surface-sunk); }
+
+.count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs);
+}
+
+/* ── Picker ── genuinely floats, so it earns a shadow. ─────────────────── */
+.picker {
+  position: absolute; bottom: calc(100% + 6px); left: -4px; z-index: 30;
+  display: flex; gap: 2px; padding: 5px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+}
+.pick {
+  position: relative;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.pick:hover { background: var(--color-surface-sunk); transform: translateY(-2px) scale(1.12); }
+.pickActive { background: var(--color-primary-light); }
+.pickEmoji { font-size: 18px; line-height: 1; }
+
+/* Label appears on hover, above the picker. */
+.pickLabel {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 2px 6px;
+  background: var(--color-text-primary);
+  color: var(--color-text-inverted);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+.pick:hover .pickLabel { opacity: 1; }

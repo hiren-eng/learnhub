@@ -1,0 +1,108 @@
+.nav {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.inner {
+  position: relative;
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex; align-items: stretch; gap: var(--space-10);
+}
+
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo .logoMark { display: none; }
+
+/* ── Text links: no icons. Underline marks position on the header's hairline ── */
+.links { display: flex; align-items: stretch; gap: var(--space-6); flex: 1; }
+.link {
+  position: relative;
+  display: flex; align-items: center;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+.link:hover { color: var(--color-text-primary); }
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--color-primary); opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.linkActive { color: var(--color-text-primary); font-weight: 600; }
+.linkActive::after { opacity: 1; }
+
+.panelOnly { display: none; }
+
+.right { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; margin-left: auto; }
+
+.signIn {
+  font-size: var(--font-size-sm); font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+.signIn:hover { color: var(--color-text-primary); }
+
+/* The one primary action in the header — ember, same as Button's primary. */
+.join, .member {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm); font-weight: 600; line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-md); border: 1px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.join { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
+.join:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.member { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text-primary); }
+.member:hover { background: var(--color-surface-sunk); border-color: var(--color-text-muted); }
+
+.narrow { display: none; }
+
+.placeholder {
+  display: inline-block; width: 120px; height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunk);
+}
+
+.menuToggle {
+  display: none; width: 36px; height: 36px;
+  align-items: center; justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+.menuToggle:hover { background: var(--color-surface-sunk); }
+.menuToggle svg { width: 20px; height: 20px; }
+
+/* ── Small screens: links fold into a panel under the bar ── */
+@media (max-width: 760px) {
+  .inner { padding: 0 16px; gap: var(--space-3); height: 56px; }
+  .menuToggle { display: inline-flex; }
+  .signIn { display: none; }
+  .links {
+    display: none;
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; gap: 0;
+    padding: var(--space-2) 16px var(--space-4);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  .linksOpen { display: flex; }
+  .panelOnly { display: flex; }
+  .link { padding: 12px 0; border-bottom: 1px solid var(--color-border-light); }
+  .link:last-child { border-bottom: 0; }
+  .link::after { display: none; }
+  .join, .member { padding: 8px 12px; }
+}
+@media (max-width: 420px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+}
+/* Narrowest phones: the "h." mark keeps wordmark + CTA + menu inside 320px. */
+@media (max-width: 360px) {
+  .logo .logoFull { display: none; }
+  .logo .logoMark { display: block; }
+}

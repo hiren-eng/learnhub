@@ -1,0 +1,19 @@
+.shell { min-height: calc(100vh - 56px); }
+.inner {
+  max-width: 1320px; margin: 0 auto;
+  padding: var(--space-8) 24px var(--space-16);
+  display: grid; grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+.sidebar { position: sticky; top: 76px; }
+.content { min-width: 0; }
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4) 16px var(--space-12);
+  }
+  .sidebar { position: static; }
+}

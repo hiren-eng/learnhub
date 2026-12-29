@@ -1,0 +1,15 @@
+.wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.icon { width: 14px; height: 14px; }
+.spin { width: 14px; height: 14px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+/* Joined reads as a settled, quiet state; hovering reveals the destructive one. */
+.joined { min-width: 104px; }
+.leaveHover, .leaveHover:hover:not(:disabled) {
+  color: var(--color-danger);
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  background: var(--color-danger-bg);
+}
+.note { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.error { font-size: var(--font-size-xs); color: var(--color-danger); }

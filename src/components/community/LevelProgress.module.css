@@ -1,0 +1,10 @@
+.wrap { display: flex; flex-direction: column; gap: 7px; max-width: 380px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.level {
+  font-family: var(--font-mono); font-size: var(--eyebrow-size); font-weight: 600;
+  letter-spacing: var(--eyebrow-tracking); text-transform: uppercase; color: var(--color-text-primary);
+}
+.meta {
+  font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
