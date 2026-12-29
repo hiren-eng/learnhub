@@ -1,5 +1,6 @@
 import type { WorkshopContent } from "@/lib/workshop-content";
 import { BrandStop } from "./BrandStop";
+import { Photo } from "./Photo";
 import styles from "./sections.module.css";
 
 /* Everything below the register form: the case for turning up. Each section
@@ -46,8 +47,13 @@ export function WorkshopSections({ content }: { content: WorkshopContent }) {
       {agenda && (
         <section className={styles.section}>
           <div className={styles.inner}>
-            <h2 className={styles.heading}><BrandStop text={agenda.heading} /></h2>
-            {agenda.intro && <p className={styles.intro}>{agenda.intro}</p>}
+            <div className={agenda.photo && styles.split}>
+              <div>
+                <h2 className={styles.heading}><BrandStop text={agenda.heading} /></h2>
+                {agenda.intro && <p className={styles.intro}>{agenda.intro}</p>}
+              </div>
+              {agenda.photo && <Photo photo={agenda.photo} sizes="(max-width: 860px) 100vw, 550px" />}
+            </div>
             <ol className={styles.agenda}>
               {agenda.steps.map((step, i) => (
                 <li key={step.title} className={styles.agendaStep}>
@@ -89,7 +95,10 @@ export function WorkshopSections({ content }: { content: WorkshopContent }) {
       {audience && (
         <section className={styles.section}>
           <div className={styles.inner}>
-            <h2 className={styles.heading}><BrandStop text={audience.heading} /></h2>
+            <div className={audience.photo && styles.split}>
+              <h2 className={styles.heading}><BrandStop text={audience.heading} /></h2>
+              {audience.photo && <Photo photo={audience.photo} sizes="(max-width: 860px) 100vw, 550px" />}
+            </div>
             <div className={styles.audience}>
               {audience.groups.map((group) => (
                 <div key={group.title} className={styles.ruled}>

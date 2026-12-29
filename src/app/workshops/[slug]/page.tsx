@@ -10,6 +10,7 @@ import { formatCurrency, initials } from "@/lib/utils";
 import { getWorkshopContent } from "@/lib/workshop-content";
 import { BrandStop } from "./BrandStop";
 import { Countdown } from "./Countdown";
+import { Photo } from "./Photo";
 import { RegisterForm } from "./RegisterForm";
 import { WorkshopSections } from "./WorkshopSections";
 import styles from "./page.module.css";
@@ -88,6 +89,17 @@ export default async function WorkshopPage({
       ? Math.min(100, Math.round((webinar.registrationsCount / webinar.capacity) * 100))
       : null;
 
+  // Beside the short "date is being set" panel the photo fills the gap under it;
+  // once there's a form, the panel is tall and the gap is under the header.
+  const photo = content?.photo && (
+    <Photo
+      photo={content.photo}
+      sizes="(max-width: 860px) 100vw, 600px"
+      priority
+      className={styles.heroPhoto}
+    />
+  );
+
   return (
     <main>
       <div className={styles.hero}>
@@ -110,66 +122,70 @@ export default async function WorkshopPage({
                 ))}
               </section>
             )}
+            {webinar && photo}
           </header>
 
-          <div className={styles.panel} id="register">
-            {webinar ? (
-              <>
-                <p className={styles.when}>
-                  <span className={styles.whenDate}>{formatSessionDate(webinar.startsAt)}</span>
-                  <span>{formatSessionTime(webinar.startsAt)}</span>
-                  <span>{formatDuration(webinar.durationMins)}</span>
-                  {webinar.isFree ? (
-                    <Badge variant="success">Free</Badge>
-                  ) : (
-                    <span className={styles.price}>{formatCurrency(webinar.price)}</span>
+          <div>
+            <div className={styles.panel} id="register">
+              {webinar ? (
+                <>
+                  <p className={styles.when}>
+                    <span className={styles.whenDate}>{formatSessionDate(webinar.startsAt)}</span>
+                    <span>{formatSessionTime(webinar.startsAt)}</span>
+                    <span>{formatDuration(webinar.durationMins)}</span>
+                    {webinar.isFree ? (
+                      <Badge variant="success">Free</Badge>
+                    ) : (
+                      <span className={styles.price}>{formatCurrency(webinar.price)}</span>
+                    )}
+                  </p>
+
+                  {!webinar.isPast && <Countdown startsAt={webinar.startsAt} />}
+
+                  {/* Urgency only where it's true: a capped session shows how full
+                      it is, an uncapped one shows nothing. */}
+                  {filledPct !== null && !webinar.isPast && (
+                    <section className={styles.seats} aria-label="Seats remaining">
+                      <p className={styles.seatsLine}>
+                        <span className={styles.seatsCount}>
+                          {webinar.registrationsCount}/{webinar.capacity}
+                        </span>
+                        <span>registered</span>
+                      </p>
+                      <div className={styles.seatsTrack}>
+                        <div className={styles.seatsFill} style={{ width: `${filledPct}%` }} />
+                      </div>
+                    </section>
                   )}
-                </p>
 
-                {!webinar.isPast && <Countdown startsAt={webinar.startsAt} />}
-
-                {/* Urgency only where it's true: a capped session shows how full
-                    it is, an uncapped one shows nothing. */}
-                {filledPct !== null && !webinar.isPast && (
-                  <section className={styles.seats} aria-label="Seats remaining">
-                    <p className={styles.seatsLine}>
-                      <span className={styles.seatsCount}>
-                        {webinar.registrationsCount}/{webinar.capacity}
-                      </span>
-                      <span>registered</span>
+                  {webinar.isPast ? (
+                    <p className={styles.closed}>
+                      This session has finished. The replay is in the member library.
                     </p>
-                    <div className={styles.seatsTrack}>
-                      <div className={styles.seatsFill} style={{ width: `${filledPct}%` }} />
-                    </div>
-                  </section>
-                )}
-
-                {webinar.isPast ? (
-                  <p className={styles.closed}>
-                    This session has finished. The replay is in the member library.
+                  ) : webinar.isFull ? (
+                    <p className={styles.closed}>
+                      Every seat is taken. Registration for this session is closed.
+                    </p>
+                  ) : (
+                    <RegisterForm
+                      slug={webinar.slug}
+                      source={sp.src ?? null}
+                      isFree={webinar.isFree}
+                      price={webinar.price}
+                    />
+                  )}
+                </>
+              ) : (
+                <>
+                  <h2 className={styles.formTitle}>The date is being set</h2>
+                  <p className={styles.pending}>
+                    Join the community and you&apos;ll hear when registration opens.
                   </p>
-                ) : webinar.isFull ? (
-                  <p className={styles.closed}>
-                    Every seat is taken. Registration for this session is closed.
-                  </p>
-                ) : (
-                  <RegisterForm
-                    slug={webinar.slug}
-                    source={sp.src ?? null}
-                    isFree={webinar.isFree}
-                    price={webinar.price}
-                  />
-                )}
-              </>
-            ) : (
-              <>
-                <h2 className={styles.formTitle}>The date is being set</h2>
-                <p className={styles.pending}>
-                  Join the community and you&apos;ll hear when registration opens.
-                </p>
-                <Link href="/community" className={styles.cta}>Go to the community</Link>
-              </>
-            )}
+                  <Link href="/community" className={styles.cta}>Go to the community</Link>
+                </>
+              )}
+            </div>
+            {!webinar && photo}
           </div>
         </div>
       </div>

@@ -17,15 +17,23 @@ export interface WorkshopStep {
   live?: string;
 }
 
+export interface WorkshopPhoto {
+  /** Path under /public. */
+  src: string;
+  alt: string;
+}
+
 export interface WorkshopContent {
   /** Used until a session is published; after that the session's title wins. */
   title: string;
   /** Used when the session has no promise of its own. */
   promise: string;
+  /** Photo in the page header. */
+  photo?: WorkshopPhoto;
   flow?: { heading: string; steps: { title: string; body: string }[] };
   statement?: { heading: string; points: { label: string; body: string }[] };
-  agenda?: { heading: string; intro?: string; steps: WorkshopStep[] };
-  audience?: { heading: string; groups: { title: string; body: string }[]; note?: string };
+  agenda?: { heading: string; intro?: string; photo?: WorkshopPhoto; steps: WorkshopStep[] };
+  audience?: { heading: string; photo?: WorkshopPhoto; groups: { title: string; body: string }[]; note?: string };
   takeaways?: { heading: string; intro?: string; items: { title: string; body: string }[] };
   closing?: string;
 }
@@ -38,6 +46,10 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     title: "How to get ChatGPT to recommend your business",
     promise:
       "The 7-step playbook we use for clients, worked through live. You'll see how ChatGPT picks the brands it names, how to measure where you stand, and what to fix first.",
+    // Photos: Unsplash License (free to use). Tim Witzdam e4I4RQJchV8,
+    // @campaign_creators gMsnXqILjp4, @shaker_jpg yCs7YTwEw2w. The two with
+    // people are stock, so don't caption them as our own sessions.
+    photo: { src: "/workshops/chatgpt-on-phone.jpg", alt: "ChatGPT open on a phone, asking “What can I help with?”" },
     flow: {
       heading: "There's no ranking list. There's a search",
       steps: [
@@ -60,6 +72,7 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     agenda: {
       heading: "The 7 steps we'll work through",
       intro: "Most steps come with a live demo, so you can see exactly where to click.",
+      photo: { src: "/workshops/workshop-presenter.jpg", alt: "A presenter talking to a team seated around a table with laptops" },
       steps: [
         {
           title: "Find the prompts your buyers type",
@@ -98,6 +111,7 @@ const WORKSHOPS: Record<string, WorkshopContent> = {
     },
     audience: {
       heading: "Who it's for",
+      photo: { src: "/workshops/workshop-audience.jpg", alt: "People seated in a bright room, listening to a workshop" },
       groups: [
         {
           title: "Business owners and marketers",
